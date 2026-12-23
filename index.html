@@ -216,7 +216,6 @@ footer a{color:var(--ink)}
     <a href="privacy/" data-t="ft_priv">Política de privacidade</a>
     <a href="https://ko-fi.com/rodrigoteoria" data-t="ft_sup">Apoie o projeto</a>
     <span>contato@juliet.tv.br</span>
-    <span data-t="ft_by">Criado por Rodrigo Carneiro</span>
   </div>
 </footer>
 
@@ -249,7 +248,7 @@ const en = {
   q2:"Will Juliet stay free?",a2:"Yes. Juliet is free forever and shows no ads. If you'd like to support the project, there is a donation tab inside the app.",
   
   q4:"Does Juliet keep my data?",a4:"No. Your playlists and passwords stay on your device. Nothing is sent to us.",
-  ft_priv:"Privacy policy",ft_sup:"Support the project",ft_by:"Made by Rodrigo Carneiro"
+  ft_priv:"Privacy policy",ft_sup:"Support the project"
 };
 const els = [...document.querySelectorAll("[data-t]")];
 const pt = Object.fromEntries(els.map(e => [e.dataset.t, e.textContent]));
