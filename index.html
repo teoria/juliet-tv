@@ -16,7 +16,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 h1,h2,h3{line-height:1.08;margin:0}
 h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;letter-spacing:-.02em}
@@ -48,9 +48,9 @@ p{margin:0}
 .btn.main{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff}
 .btn.ghost{border:1px solid #ffffff40}
 .shot{border-radius:18px;overflow:hidden;border:1px solid #ffffff26;box-shadow:0 30px 80px #0009}
-.hero .stack{position:relative;padding-bottom:12%}
-.hero .stack .back{width:88%}
-.hero .stack .front{position:absolute;right:0;bottom:0;width:62%}
+.tv{margin:0;display:flex;flex-direction:column;align-items:center}
+.tv .shot{width:100%;border:10px solid #0b0614;border-radius:16px;box-shadow:0 0 0 1px #ffffff2e,0 40px 90px #000a}
+.tv .stand{width:28%;height:12px;margin-top:10px;border-radius:0 0 10px 10px;background:linear-gradient(#2a1d44,#140c24)}
 .note{font-size:14px;color:var(--muted);margin-top:18px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding-top:40px}}
 
@@ -142,10 +142,10 @@ footer a{color:var(--ink)}
       </div>
       <p class="note" data-t="hero_note">Free para sempre. Sem conta, sem anúncios, sem coleta de dados.</p>
     </div>
-    <div class="stack">
-      <img class="shot back" src="img/free-home.jpg" alt="Tela inicial do Juliet Free na TV, com TV ao vivo, Filmes e Séries" width="1280" height="720">
-      <img class="shot front" src="img/pro-guide.jpg" alt="Guia de programação do Juliet PRO no Mac" width="960" height="652">
-    </div>
+    <figure class="tv">
+      <img class="shot" src="img/hero-movies.jpg" alt="Tela de filmes do Juliet na TV, com capas coloridas e categorias" width="1600" height="900">
+      <span class="stand" aria-hidden="true"></span>
+    </figure>
   </div>
 </div>
 
@@ -218,8 +218,8 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <div class="sec-head"><h2 data-t="gal_h">Veja por dentro.</h2><p data-t="gal_p">Capturas feitas com listas de demonstração.</p></div>
     <div class="gal">
-      <figure><img class="shot" src="img/free-live.jpg" alt="TV ao vivo no Juliet Free" width="1280" height="720" loading="lazy"><figcaption><b>Free</b> · <span data-t="g1">TV ao vivo na TV LG</span></figcaption></figure>
-      <figure><img class="shot" src="img/free-home.jpg" alt="Tela inicial do Juliet Free" width="1280" height="720" loading="lazy"><figcaption><b>Free</b> · <span data-t="g2">Tela inicial</span></figcaption></figure>
+      <figure><img class="shot" src="img/free-live.jpg" alt="TV ao vivo no Juliet Free" width="1600" height="900" loading="lazy"><figcaption><b>Free</b> · <span data-t="g1">TV ao vivo na TV LG</span></figcaption></figure>
+      <figure><img class="shot" src="img/free-home.jpg" alt="Tela inicial do Juliet Free" width="1600" height="900" loading="lazy"><figcaption><b>Free</b> · <span data-t="g2">Tela inicial</span></figcaption></figure>
       <figure><img class="shot" src="img/pro-home.jpg" alt="Tela inicial do Juliet PRO no Mac" width="792" height="504" loading="lazy"><figcaption><b>PRO</b> · <span data-t="g3">Nova tela inicial no Mac</span></figcaption></figure>
       <figure><img class="shot" src="img/pro-guide.jpg" alt="Guia de programação do Juliet PRO" width="960" height="652" loading="lazy"><figcaption><b>PRO</b> · <span data-t="g4">Guia de programação em grade</span></figcaption></figure>
     </div>
