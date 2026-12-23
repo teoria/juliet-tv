@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juliet, player de IPTV</title>
+<meta name="claude:search" content="Site de apresentação do Juliet, um player de IPTV para listas M3U e Xtream Codes do próprio usuário. Explica o app, compara a versão Free com a versão PRO em uma tabela e mostra capturas de tela. Página escura em roxo e rosa, no estilo de landing page de aplicativo.">
+<meta name="description" content="Juliet é um player de IPTV para as suas listas M3U e Xtream Codes. Versão Free grátis para sempre e versão PRO com guia de programação, multitela e mais.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#120a24;--bg2:#1c1036;--card:#ffffff0d;--line:#ffffff1f;--ink:#f3eeff;--muted:#b3a6d4;--violet:#9b5cff;--pink:#ff5c8a;--mag:#d04bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:#120a24e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.top nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;color:var(--muted)}
+.top nav a:hover{color:var(--ink);background:var(--card)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:6px}
+.lang button{all:unset;cursor:pointer;padding:6px 10px;font-size:13px;font-weight:700;color:var(--muted);min-height:20px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.btn:focus-visible,.top nav a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:760px){.top nav a.hide-s{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(ellipse 80% 70% at 15% 0%,#4a1a8c 0%,transparent 60%),radial-gradient(ellipse 60% 60% at 100% 30%,#7a1e6a 0%,transparent 60%),var(--bg);padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero p.lead{font-size:19px;color:#d9cff2;margin:20px 0 28px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff}
+.btn.ghost{border:1px solid #ffffff40}
+.shot{border-radius:18px;overflow:hidden;border:1px solid #ffffff26;box-shadow:0 30px 80px #0009}
+.hero .stack{position:relative;padding-bottom:12%}
+.hero .stack .back{width:88%}
+.hero .stack .front{position:absolute;right:0;bottom:0;width:62%}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding-top:40px}}
+
+/* sections */
+section{padding:80px 0}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:18px}
+.how{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--pink));font-size:18px;margin-bottom:16px}
+.step p{color:var(--muted);margin-top:8px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.plan{border-radius:24px;padding:32px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:18px}
+.plan.pro{background:linear-gradient(160deg,#3b1478 0%,#5d1a7c 55%,#8a2264 100%);border-color:#ffffff38}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#ffffff1f;align-self:flex-start}
+.plan .price{font-size:40px;font-weight:800;line-height:1}
+.plan .price small{font-size:15px;font-weight:500;color:var(--muted)}
+.plan.pro .price small{color:#e9d8ff}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border-left:2.5px solid var(--pink);border-bottom:2.5px solid var(--pink);transform:rotate(-45deg) translate(2px,-2px)}
+.plan.pro li::before{border-color:#fff}
+.plan .plat{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.plan.pro .plat{color:#eadcff}
+@media(max-width:800px){.plans{grid-template-columns:1fr}}
+
+/* compare */
+.cmp{background:var(--bg2)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--muted);font-weight:700}
+thead th:not(:first-child),td:not(:first-child){text-align:center;width:16%}
+td.y::after{content:"";display:inline-block;width:14px;height:8px;border-left:2.5px solid var(--pink);border-bottom:2.5px solid var(--pink);transform:rotate(-45deg)}
+td.n::after{content:"";display:inline-block;width:12px;border-top:2px solid #ffffff40;vertical-align:middle}
+tr.grp td{font-size:13px;font-weight:700;color:var(--muted);padding-top:26px;border-bottom:0}
+@media(max-width:600px){table{font-size:14px}th,td{padding:12px 6px}thead th:not(:first-child),td:not(:first-child){width:22%}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.gal figcaption{margin-top:12px;color:var(--muted);font-size:15px}
+.gal figcaption b{color:var(--ink)}
+@media(max-width:800px){.gal{grid-template-columns:1fr}}
+
+/* faq */
+.faq{background:var(--bg2)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);max-width:60em}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.svg" alt=""><span>Juliet</span></a>
+    <nav>
+      <a class="hide-s" href="#como" data-t="nav_how">Como funciona</a>
+      <a href="#planos" data-t="nav_plans">Free e PRO</a>
+      <a class="hide-s" href="#faq" data-t="nav_faq">Dúvidas</a>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" id="l-pt" aria-pressed="true">PT</button>
+        <button type="button" id="l-en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">Suas listas de IPTV, bonitas em qualquer tela.</h1>
+      <p class="lead" data-t="lead">O Juliet é um player para as listas que você já tem, em M3U ou Xtream Codes. TV ao vivo, filmes e séries organizados, na TV, no computador e no celular. O app não vem com canais: você usa a sua própria lista.</p>
+      <div class="ctas">
+        <a class="btn main" href="#planos" data-t="cta1">Comparar Free e PRO</a>
+        <a class="btn ghost" href="#como" data-t="cta2">Como funciona</a>
+      </div>
+      <p class="note" data-t="hero_note">Free para sempre. Sem conta, sem anúncios, sem coleta de dados.</p>
+    </div>
+    <div class="stack">
+      <img class="shot back" src="img/free-home.jpg" alt="Tela inicial do Juliet Free na TV, com TV ao vivo, Filmes e Séries" width="1280" height="720">
+      <img class="shot front" src="img/pro-guide.jpg" alt="Guia de programação do Juliet PRO no Mac" width="960" height="652">
+    </div>
+  </div>
+</div>
+
+<section class="how" id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-t="how_h">Três passos e você está assistindo.</h2>
+      <p data-t="how_p">O Juliet só toca o que você coloca nele. Os canais, filmes e séries vêm da lista que o seu provedor te passou.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 data-t="s1h">Adicione sua lista</h3><p data-t="s1p">Entre com servidor, usuário e senha do Xtream Codes, ou cole o link de uma lista M3U.</p></div>
+      <div class="step"><b>2</b><h3 data-t="s2h">Escolha o que ver</h3><p data-t="s2p">Navegue por TV ao vivo, Filmes e Séries, com categorias, busca e favoritos.</p></div>
+      <div class="step"><b>3</b><h3 data-t="s3h">Dê o play</h3><p data-t="s3p">O player abre em tela cheia, troca de canal e volta de onde você parou.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-t="plans_h">Comece no Free. Vá para o PRO quando quiser mais.</h2>
+      <p data-t="plans_p">O Free tem tudo para assistir às suas listas em qualquer aparelho. Em fevereiro de 2027, o PRO vai trazer o pacote completo do app nativo: guia de programação, multitela, catch-up e muito mais.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <span class="tag">Free</span>
+        <div class="price"><span data-t="free_price">Grátis</span> <small data-t="free_price_s">para sempre</small></div>
+        <ul>
+          <li data-t="f1">Listas Xtream Codes e M3U (link ou arquivo)</li>
+          <li data-t="f2">Várias listas, com status e validade de cada uma</li>
+          <li data-t="f3">TV ao vivo com a programação de agora e a próxima</li>
+          <li data-t="f4">Filmes e séries com temporadas e episódios</li>
+          <li data-t="f5">Favoritos, busca por categoria e bloqueio de conteúdo adulto</li>
+          <li data-t="f6">Tela cheia, avanço de 10 s e reconexão automática do canal</li>
+          <li data-t="f7">Português, inglês, espanhol e alemão</li>
+        </ul>
+        <p class="plat" data-t="free_plat">TV LG (webOS), Android (celular, tablet, Android TV e TV box), Windows e Mac. TV Samsung em breve.</p>
+      </div>
+      <div class="plan pro">
+        <span class="tag">PRO · <span data-t="soon">em breve</span></span>
+        <div class="price"><span data-t="pro_price">Em breve</span> <small data-t="pro_price_s">previsão: fevereiro de 2027</small></div>
+        <ul>
+          <li data-t="p0">Tudo do Free, e mais:</li>
+          <li data-t="p1">Tela inicial com continuar assistindo, canais recentes, favoritos e novidades</li>
+          <li data-t="p2">Guia de programação em grade, com filtro por categoria</li>
+          <li data-t="p3">Catch-up e lembrete de programa por notificação</li>
+          <li data-t="p4">Multitela com 2 ou 4 canais ao mesmo tempo</li>
+          <li data-t="p5">Busca única em canais, filmes, séries e guia</li>
+          <li data-t="p6">Séries com marcar como assistido e próximo episódio automático</li>
+          <li data-t="p7">Player com áudio, legendas, velocidade, timer para desligar e picture-in-picture</li>
+          <li data-t="p8">Categorias fixadas, renomeadas ou ocultas, backup e atualização automática das listas</li>
+        </ul>
+        <p class="plat" data-t="pro_plat">App nativo para Mac. Outras plataformas depois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cmp">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-t="cmp_h">Lado a lado.</h2></div>
+    <table>
+      <thead><tr><th data-t="c_feat">Recurso</th><th>Free</th><th>PRO <small data-t="soon2" style="display:block;font-weight:500">fev. 2027</small></th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="telas">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-t="gal_h">Veja por dentro.</h2><p data-t="gal_p">Capturas feitas com listas de demonstração.</p></div>
+    <div class="gal">
+      <figure><img class="shot" src="img/free-live.jpg" alt="TV ao vivo no Juliet Free" width="1280" height="720" loading="lazy"><figcaption><b>Free</b> · <span data-t="g1">TV ao vivo na TV LG</span></figcaption></figure>
+      <figure><img class="shot" src="img/free-home.jpg" alt="Tela inicial do Juliet Free" width="1280" height="720" loading="lazy"><figcaption><b>Free</b> · <span data-t="g2">Tela inicial</span></figcaption></figure>
+      <figure><img class="shot" src="img/pro-home.jpg" alt="Tela inicial do Juliet PRO no Mac" width="792" height="504" loading="lazy"><figcaption><b>PRO</b> · <span data-t="g3">Nova tela inicial no Mac</span></figcaption></figure>
+      <figure><img class="shot" src="img/pro-guide.jpg" alt="Guia de programação do Juliet PRO" width="960" height="652" loading="lazy"><figcaption><b>PRO</b> · <span data-t="g4">Guia de programação em grade</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-t="faq_h">Dúvidas comuns.</h2></div>
+    <details><summary data-t="q1">O Juliet vem com canais?</summary><p data-t="a1">Não. O Juliet é só o player. Você precisa de uma lista M3U ou de um acesso Xtream Codes do seu provedor.</p></details>
+    <details><summary data-t="q2">O Free vai continuar grátis?</summary><p data-t="a2">Sim. A versão Free é grátis para sempre e não mostra anúncios. Se quiser apoiar o projeto, há uma aba de doação dentro do app.</p></details>
+    <details><summary data-t="q3">O que muda no PRO?</summary><p data-t="a3">O PRO é a versão com os recursos do app nativo: guia em grade, catch-up, lembretes, multitela, continuar assistindo, busca única, faixas de áudio e legenda, picture-in-picture, backup e mais.</p></details>
+    <details><summary data-t="q4">O Juliet guarda meus dados?</summary><p data-t="a4">Não. Suas listas e senhas ficam só no seu aparelho. Nada é enviado para nós.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.svg" alt=""><span>Juliet</span></a>
+    <a href="privacy/" data-t="ft_priv">Política de privacidade</a>
+    <a href="https://ko-fi.com/rodrigoteoria" data-t="ft_sup">Apoie o projeto</a>
+    <span>contato@juliet.tv.br</span>
+    <span data-t="ft_by">Criado por Rodrigo Carneiro</span>
+  </div>
+</footer>
+
+<script>
+{
+const rows = [
+  ["g","Listas","Playlists"],
+  ["Xtream Codes e M3U","Xtream Codes and M3U",1,1],
+  ["Várias listas com status","Multiple playlists with status",1,1],
+  ["Atualização automática das listas","Automatic playlist refresh",0,1],
+  ["Backup (exportar e importar)","Backup (export and import)",0,1],
+  ["g","Assistir","Watching"],
+  ["TV ao vivo, filmes e séries","Live TV, movies and series",1,1],
+  ["Programação de agora e a próxima","Now and next programme",1,1],
+  ["Guia de programação em grade","TV guide grid",0,1],
+  ["Catch-up","Catch-up",0,1],
+  ["Lembrete de programa","Programme reminders",0,1],
+  ["Multitela (2 ou 4 canais)","Multiview (2 or 4 channels)",0,1],
+  ["Prévia do canal na janela","In-window channel preview",0,1],
+  ["Continuar assistindo","Continue watching",0,1],
+  ["Próximo episódio automático","Autoplay next episode",0,1],
+  ["Faixas de áudio e legenda","Audio and subtitle tracks",0,1],
+  ["Velocidade e timer para desligar","Playback speed and sleep timer",0,1],
+  ["Picture-in-picture","Picture-in-picture",0,1],
+  ["g","Organizar","Organising"],
+  ["Favoritos","Favourites",1,1],
+  ["Busca por categoria","Search within a category",1,1],
+  ["Busca única em tudo","Search everything at once",0,1],
+  ["Fixar, renomear e ocultar categorias","Pin, rename and hide categories",0,1],
+  ["Bloqueio de conteúdo adulto","Adult content lock",1,1],
+  ["Tela inicial com recentes e novidades","Home with recents and what's new",0,1],
+  ["g","Onde roda","Where it runs"],
+  ["TV LG, Android, Windows","LG TV, Android, Windows",1,0],
+  ["Mac","Mac",1,1]
+];
+const en = {
+  nav_how:"How it works",nav_plans:"Free and PRO",nav_faq:"FAQ",
+  h1:"Your IPTV playlists, beautiful on every screen.",
+  lead:"Juliet is a player for the playlists you already have, in M3U or Xtream Codes. Live TV, movies and series, neatly organised on your TV, computer and phone. The app comes with no channels: you bring your own playlist.",
+  cta1:"Compare Free and PRO",cta2:"How it works",
+  hero_note:"Free forever. No account, no ads, no data collection.",
+  how_h:"Three steps and you're watching.",
+  how_p:"Juliet only plays what you add to it. Channels, movies and series come from the playlist your provider gave you.",
+  s1h:"Add your playlist",s1p:"Sign in with your Xtream Codes server, username and password, or paste an M3U link.",
+  s2h:"Pick something",s2p:"Browse Live TV, Movies and Series, with categories, search and favourites.",
+  s3h:"Press play",s3p:"The player goes full screen, switches channels and picks up where you left off.",
+  plans_h:"Start on Free. Move to PRO when you want more.",
+  plans_p:"Free has everything you need to watch your playlists on any device. In February 2027, PRO will bring the full native app: TV guide, multiview, catch-up and much more.",
+  free_price:"Free",free_price_s:"forever",
+  f1:"Xtream Codes and M3U playlists (link or file)",f2:"Several playlists, each with its status and expiry",f3:"Live TV with what's on now and next",f4:"Movies and series with seasons and episodes",f5:"Favourites, category search and adult content lock",f6:"Full screen, 10 s seek and automatic channel reconnect",f7:"Portuguese, English, Spanish and German",
+  free_plat:"LG TV (webOS), Android (phone, tablet, Android TV and TV boxes), Windows and Mac. Samsung TV coming soon.",
+  pro_price:"Coming soon",pro_price_s:"expected February 2027",soon:"coming soon",
+  p0:"Everything in Free, plus:",p1:"Home with continue watching, recent channels, favourites and what's new",p2:"TV guide grid with category filter",p3:"Catch-up and programme reminders by notification",p4:"Multiview with 2 or 4 channels at once",p5:"One search across channels, movies, series and the guide",p6:"Series with mark as watched and autoplay next episode",p7:"Player with audio, subtitles, speed, sleep timer and picture-in-picture",p8:"Pin, rename or hide categories, playlist backup and auto-refresh",
+  pro_plat:"Native Mac app. More platforms later.",
+  cmp_h:"Side by side.",c_feat:"Feature",
+  gal_h:"Take a look inside.",gal_p:"Screenshots taken with demo playlists.",
+  g1:"Live TV on an LG TV",g2:"Home screen",g3:"New home screen on Mac",g4:"TV guide grid",
+  faq_h:"Common questions.",
+  q1:"Does Juliet come with channels?",a1:"No. Juliet is only the player. You need an M3U playlist or Xtream Codes access from your provider.",
+  q2:"Will Free stay free?",a2:"Yes. Free is free forever and shows no ads. If you'd like to support the project, there is a donation tab inside the app.",
+  q3:"What does PRO add?",a3:"PRO is the version with the native app's features: TV guide grid, catch-up, reminders, multiview, continue watching, unified search, audio and subtitle tracks, picture-in-picture, backup and more.",
+  q4:"Does Juliet keep my data?",a4:"No. Your playlists and passwords stay on your device. Nothing is sent to us.",
+  soon2:"Feb 2027",ft_priv:"Privacy policy",ft_sup:"Support the project",ft_by:"Made by Rodrigo Carneiro"
+};
+const els = [...document.querySelectorAll("[data-t]")];
+const pt = Object.fromEntries(els.map(e => [e.dataset.t, e.textContent]));
+const tbody = document.getElementById("cmp");
+function table(l){
+  const i = l === "en" ? 1 : 0;
+  tbody.innerHTML = rows.map(r => r[0] === "g"
+    ? `<tr class="grp"><td colspan="3">${r[1+i]}</td></tr>`
+    : `<tr><td>${r[i]}</td><td class="${r[2]?"y":"n"}" aria-label="${r[2]?"sim":"não"}"></td><td class="${r[3]?"y":"n"}" aria-label="${r[3]?"sim":"não"}"></td></tr>`).join("");
+}
+function set(l){
+  els.forEach(e => { e.textContent = l === "en" ? (en[e.dataset.t] ?? pt[e.dataset.t]) : pt[e.dataset.t]; });
+  document.documentElement.lang = l === "en" ? "en" : "pt-BR";
+  document.getElementById("l-pt").setAttribute("aria-pressed", l !== "en");
+  document.getElementById("l-en").setAttribute("aria-pressed", l === "en");
+  table(l);
+  try { localStorage.setItem("juliet.site.lang", l); } catch (e) {}
+}
+document.getElementById("l-pt").addEventListener("click", () => set("pt"));
+document.getElementById("l-en").addEventListener("click", () => set("en"));
+let start = "pt";
+try { start = localStorage.getItem("juliet.site.lang") || (navigator.language.startsWith("pt") ? "pt" : "en"); } catch (e) {}
+set(start);
+}
+</script>
+</body>
+</html>
