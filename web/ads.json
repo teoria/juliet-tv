@@ -1,5 +1,15 @@
 {
-  "placeholder": true,
+  "placeholder": false,
   "adsense": { "client": "", "slots": { "home": "", "browse": "" } },
-  "banners": { "home": [], "browse": [] }
+  "banners": {
+    "home": [
+      { "image": "banners/home-apps.svg", "link": "https://julietplay.com/#baixar", "alt": "Juliet em todas as telas: baixe grátis" },
+      { "image": "banners/home-tv.svg", "link": "https://julietplay.com/#baixar", "alt": "Juliet para TVs LG e Samsung" },
+      { "image": "banners/home-support.svg", "link": "https://ko-fi.com/rodrigoteoria", "alt": "Apoie o Juliet no Ko-fi" }
+    ],
+    "browse": [
+      { "image": "banners/browse-apps.svg", "link": "https://julietplay.com/#baixar", "alt": "Juliet no celular e na TV: baixe grátis" },
+      { "image": "banners/browse-support.svg", "link": "https://ko-fi.com/rodrigoteoria", "alt": "Apoie o Juliet no Ko-fi" }
+    ]
+  }
 }
