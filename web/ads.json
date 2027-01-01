@@ -1,0 +1,5 @@
+{
+  "placeholder": true,
+  "adsense": { "client": "", "slots": { "home": "", "browse": "" } },
+  "banners": { "home": [], "browse": [] }
+}

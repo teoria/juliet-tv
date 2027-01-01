@@ -154,7 +154,7 @@ footer a{color:var(--ink)}
       <p class="lead" data-t="lead">O Juliet é um player para as listas que você já tem, em M3U ou Xtream Codes. TV ao vivo, filmes e séries organizados, na TV, no computador e no celular. O app não vem com canais: você usa a sua própria lista.</p>
       <div class="ctas">
         <a class="btn main" href="#baixar" data-t="cta1">Baixar grátis</a>
-        <a class="btn ghost" href="#recursos" data-t="cta2">Ver recursos</a>
+        <a class="btn ghost" href="web/" data-t="cta2">Usar no navegador</a>
       </div>
       <p class="note" data-t="hero_note">Free para sempre. Sem conta, sem anúncios, sem coleta de dados.</p>
     </div>
@@ -233,7 +233,7 @@ footer a{color:var(--ink)}
       <p data-t="dl_p">Grátis em todas as plataformas. Escolha o seu aparelho.</p>
     </div>
     <div class="dls">
-      <a class="dlc web off" id="web-link" href="#baixar" aria-disabled="true"><b data-t="dl_web">Versão web</b><span data-t="dl_web_s">Use direto no navegador, sem instalar nada.</span><em data-t="dl_soon">Em breve</em></a>
+      <a class="dlc web" id="web-link" href="web/"><b data-t="dl_web">Versão web</b><span data-t="dl_web_s">Use direto no navegador, sem instalar nada.</span><em data-t="dl_open">Abrir no navegador</em></a>
       <a class="dlc" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-android.apk"><b>Android</b><span data-t="dl_and_s">Celular, tablet, Android TV e TV box. Arquivo APK.</span><em data-t="dl_btn">Baixar</em></a>
       <a class="dlc" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-mac-arm64.dmg"><b>Mac · Apple Silicon</b><span data-t="dl_mac_s">Macs com chip M1 ou mais novo.</span><em data-t="dl_btn">Baixar</em></a>
       <a class="dlc" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-mac-x64.dmg"><b>Mac · Intel</b><span data-t="dl_maci_s">Macs com processador Intel.</span><em data-t="dl_btn">Baixar</em></a>
@@ -290,7 +290,7 @@ const en = {
   nav_how:"How it works",nav_plans:"Features",nav_faq:"FAQ",
   h1:"Your IPTV playlists, beautiful on every screen.",
   lead:"Juliet is a player for the playlists you already have, in M3U or Xtream Codes. Live TV, movies and series, neatly organised on your TV, computer and phone. The app comes with no channels: you bring your own playlist.",
-  cta1:"Download free",cta2:"See features",
+  cta1:"Download free",cta2:"Use in browser",
   hero_note:"Free forever. No account, no ads, no data collection.",
   how_h:"Three steps and you're watching.",
   how_p:"Juliet only plays what you add to it. Channels, movies and series come from the playlist your provider gave you.",
@@ -313,7 +313,7 @@ const en = {
   q2:"Will Juliet stay free?",a2:"Yes. Juliet is free forever and shows no ads. If you'd like to support the project, there is a donation tab inside the app.",
   
   q4:"Does Juliet keep my data?",a4:"No. Your playlists and passwords stay on your device. Nothing is sent to us.",
-  nav_dl:"Download",dl_h:"Get Juliet.",dl_p:"Free on every platform. Pick your device.",dl_web:"Web version",dl_web_s:"Use it right in your browser, nothing to install.",dl_soon:"Coming soon",dl_btn:"Download",dl_and_s:"Phone, tablet, Android TV and TV boxes. APK file.",dl_mac_s:"Macs with an M1 chip or newer.",dl_maci_s:"Macs with an Intel processor.",dl_win_s:"Windows 10 and 11. Installer.",dl_lg_s:"IPK file for Developer Mode, until the LG store version is out.",dl_sam_s:"WGT file for Developer Mode, until the store version is out.",dl_note:"On a Mac, the first time, right-click the app and choose Open. On Windows, if a warning appears, click More info and then Run anyway.",pro_tag:"Coming soon",pro_p:"For those who want more. Everything in Juliet, plus extra features.",pr1:"TV guide grid",pr2:"Catch-up: watch what already aired",pr3:"Multiview with 2 or 4 channels",pr4:"Continue watching",pr5:"One search across everything",pr6:"Audio, subtitles and picture-in-picture",ft_priv:"Privacy policy",ft_sup:"Support the project"
+  nav_dl:"Download",dl_h:"Get Juliet.",dl_p:"Free on every platform. Pick your device.",dl_web:"Web version",dl_web_s:"Use it right in your browser, nothing to install.",dl_open:"Open in browser",dl_btn:"Download",dl_and_s:"Phone, tablet, Android TV and TV boxes. APK file.",dl_mac_s:"Macs with an M1 chip or newer.",dl_maci_s:"Macs with an Intel processor.",dl_win_s:"Windows 10 and 11. Installer.",dl_lg_s:"IPK file for Developer Mode, until the LG store version is out.",dl_sam_s:"WGT file for Developer Mode, until the store version is out.",dl_note:"On a Mac, the first time, right-click the app and choose Open. On Windows, if a warning appears, click More info and then Run anyway.",pro_tag:"Coming soon",pro_p:"For those who want more. Everything in Juliet, plus extra features.",pr1:"TV guide grid",pr2:"Catch-up: watch what already aired",pr3:"Multiview with 2 or 4 channels",pr4:"Continue watching",pr5:"One search across everything",pr6:"Audio, subtitles and picture-in-picture",ft_priv:"Privacy policy",ft_sup:"Support the project"
 };
 const els = [...document.querySelectorAll("[data-t]")];
 const pt = Object.fromEntries(els.map(e => [e.dataset.t, e.textContent]));
