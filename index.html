@@ -105,6 +105,16 @@ section{padding:80px 0}
 .dlc.off{pointer-events:none}
 .dl .note{margin-top:20px}
 
+/* pro */
+.pro-b{border-radius:24px;padding:36px;background:linear-gradient(135deg,#3b1478 0%,#6a1c80 55%,#a1245f 100%);border:1px solid #ffffff38;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.pro-b .tag{background:#fff;color:#3b1478}
+.pro-b h2{margin-top:14px}
+.pro-b p{margin-top:12px;color:#eadcff}
+.pro-b ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.pro-b li{padding-left:26px;position:relative}
+.pro-b li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg)}
+@media(max-width:800px){.pro-b{grid-template-columns:1fr;padding:26px}.pro-b ul{grid-template-columns:1fr}}
+
 /* faq */
 .faq{background:var(--bg2)}
 details{border-bottom:1px solid var(--line);padding:18px 0}
@@ -235,6 +245,26 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
+<section id="pro">
+  <div class="wrap">
+    <div class="pro-b">
+      <div>
+        <span class="tag" data-t="pro_tag">Em breve</span>
+        <h2>Juliet PRO</h2>
+        <p data-t="pro_p">Para quem quer mais. Tudo do Juliet, com recursos extras.</p>
+      </div>
+      <ul>
+        <li data-t="pr1">Guia de programação em grade</li>
+        <li data-t="pr2">Catch-up: assista ao que já passou</li>
+        <li data-t="pr3">Multitela com 2 ou 4 canais</li>
+        <li data-t="pr4">Continuar assistindo</li>
+        <li data-t="pr5">Busca única em tudo</li>
+        <li data-t="pr6">Áudio, legendas e picture-in-picture</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="sec-head"><h2 data-t="faq_h">Dúvidas comuns.</h2></div>
@@ -283,7 +313,7 @@ const en = {
   q2:"Will Juliet stay free?",a2:"Yes. Juliet is free forever and shows no ads. If you'd like to support the project, there is a donation tab inside the app.",
   
   q4:"Does Juliet keep my data?",a4:"No. Your playlists and passwords stay on your device. Nothing is sent to us.",
-  nav_dl:"Download",dl_h:"Get Juliet.",dl_p:"Free on every platform. Pick your device.",dl_web:"Web version",dl_web_s:"Use it right in your browser, nothing to install.",dl_soon:"Coming soon",dl_btn:"Download",dl_and_s:"Phone, tablet, Android TV and TV boxes. APK file.",dl_mac_s:"Macs with an M1 chip or newer.",dl_maci_s:"Macs with an Intel processor.",dl_win_s:"Windows 10 and 11. Installer.",dl_lg_s:"IPK file for Developer Mode, until the LG store version is out.",dl_sam_s:"WGT file for Developer Mode, until the store version is out.",dl_note:"On a Mac, the first time, right-click the app and choose Open. On Windows, if a warning appears, click More info and then Run anyway.",ft_priv:"Privacy policy",ft_sup:"Support the project"
+  nav_dl:"Download",dl_h:"Get Juliet.",dl_p:"Free on every platform. Pick your device.",dl_web:"Web version",dl_web_s:"Use it right in your browser, nothing to install.",dl_soon:"Coming soon",dl_btn:"Download",dl_and_s:"Phone, tablet, Android TV and TV boxes. APK file.",dl_mac_s:"Macs with an M1 chip or newer.",dl_maci_s:"Macs with an Intel processor.",dl_win_s:"Windows 10 and 11. Installer.",dl_lg_s:"IPK file for Developer Mode, until the LG store version is out.",dl_sam_s:"WGT file for Developer Mode, until the store version is out.",dl_note:"On a Mac, the first time, right-click the app and choose Open. On Windows, if a warning appears, click More info and then Run anyway.",pro_tag:"Coming soon",pro_p:"For those who want more. Everything in Juliet, plus extra features.",pr1:"TV guide grid",pr2:"Catch-up: watch what already aired",pr3:"Multiview with 2 or 4 channels",pr4:"Continue watching",pr5:"One search across everything",pr6:"Audio, subtitles and picture-in-picture",ft_priv:"Privacy policy",ft_sup:"Support the project"
 };
 const els = [...document.querySelectorAll("[data-t]")];
 const pt = Object.fromEntries(els.map(e => [e.dataset.t, e.textContent]));
