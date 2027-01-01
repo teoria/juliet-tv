@@ -90,6 +90,21 @@ section{padding:80px 0}
 .gal figcaption b{color:var(--ink)}
 @media(max-width:800px){.gal{grid-template-columns:1fr}}
 
+/* downloads */
+.dl{background:var(--bg2)}
+.dls{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.dlc{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;min-height:44px}
+.dlc:hover{border-color:var(--pink)}
+.dlc:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.dlc b{font-size:19px}
+.dlc span{color:var(--muted);font-size:14px}
+.dlc em{font-style:normal;font-weight:700;color:var(--pink);margin-top:auto;padding-top:8px}
+.dlc.web{background:linear-gradient(160deg,#3b1478 0%,#5d1a7c 55%,#8a2264 100%);border-color:#ffffff38}
+.dlc.web span{color:#eadcff}
+.dlc.web em{color:#fff}
+.dlc.off{pointer-events:none}
+.dl .note{margin-top:20px}
+
 /* faq */
 .faq{background:var(--bg2)}
 details{border-bottom:1px solid var(--line);padding:18px 0}
@@ -111,6 +126,7 @@ footer a{color:var(--ink)}
     <nav>
       <a class="hide-s" href="#como" data-t="nav_how">Como funciona</a>
       <a href="#recursos" data-t="nav_plans">Recursos</a>
+      <a href="#baixar" data-t="nav_dl">Baixar</a>
       <a class="hide-s" href="#faq" data-t="nav_faq">Dúvidas</a>
       <div class="lang" role="group" aria-label="Idioma">
         <button type="button" id="l-pt" aria-pressed="true">PT</button>
@@ -127,8 +143,8 @@ footer a{color:var(--ink)}
       <h1 data-t="h1">Suas listas de IPTV, bonitas em qualquer tela.</h1>
       <p class="lead" data-t="lead">O Juliet é um player para as listas que você já tem, em M3U ou Xtream Codes. TV ao vivo, filmes e séries organizados, na TV, no computador e no celular. O app não vem com canais: você usa a sua própria lista.</p>
       <div class="ctas">
-        <a class="btn main" href="#recursos" data-t="cta1">Ver recursos</a>
-        <a class="btn ghost" href="#como" data-t="cta2">Como funciona</a>
+        <a class="btn main" href="#baixar" data-t="cta1">Baixar grátis</a>
+        <a class="btn ghost" href="#recursos" data-t="cta2">Ver recursos</a>
       </div>
       <p class="note" data-t="hero_note">Free para sempre. Sem conta, sem anúncios, sem coleta de dados.</p>
     </div>
@@ -200,6 +216,25 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
+<section class="dl" id="baixar">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-t="dl_h">Baixe o Juliet.</h2>
+      <p data-t="dl_p">Grátis em todas as plataformas. Escolha o seu aparelho.</p>
+    </div>
+    <div class="dls">
+      <a class="dlc web off" id="web-link" href="#baixar" aria-disabled="true"><b data-t="dl_web">Versão web</b><span data-t="dl_web_s">Use direto no navegador, sem instalar nada.</span><em data-t="dl_soon">Em breve</em></a>
+      <a class="dlc" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-android.apk"><b>Android</b><span data-t="dl_and_s">Celular, tablet, Android TV e TV box. Arquivo APK.</span><em data-t="dl_btn">Baixar</em></a>
+      <a class="dlc" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-mac-arm64.dmg"><b>Mac · Apple Silicon</b><span data-t="dl_mac_s">Macs com chip M1 ou mais novo.</span><em data-t="dl_btn">Baixar</em></a>
+      <a class="dlc" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-mac-x64.dmg"><b>Mac · Intel</b><span data-t="dl_maci_s">Macs com processador Intel.</span><em data-t="dl_btn">Baixar</em></a>
+      <a class="dlc" id="win-link" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-windows-setup.exe"><b>Windows</b><span data-t="dl_win_s">Windows 10 e 11. Instalador.</span><em data-t="dl_btn">Baixar</em></a>
+      <a class="dlc" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-lg-webos.ipk"><b>TV LG</b><span data-t="dl_lg_s">Arquivo IPK para o modo desenvolvedor, até a versão da loja LG sair.</span><em data-t="dl_btn">Baixar</em></a>
+      <a class="dlc" href="https://github.com/teoria/juliet-tv/releases/latest/download/Juliet-samsung-tizen.wgt"><b>TV Samsung</b><span data-t="dl_sam_s">Arquivo WGT para o modo desenvolvedor, até a versão da loja sair.</span><em data-t="dl_btn">Baixar</em></a>
+    </div>
+    <p class="note" data-t="dl_note">No Mac, na primeira vez, clique com o botão direito no app e escolha Abrir. No Windows, se aparecer um aviso, clique em Mais informações e depois em Executar assim mesmo.</p>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="sec-head"><h2 data-t="faq_h">Dúvidas comuns.</h2></div>
@@ -225,7 +260,7 @@ const en = {
   nav_how:"How it works",nav_plans:"Features",nav_faq:"FAQ",
   h1:"Your IPTV playlists, beautiful on every screen.",
   lead:"Juliet is a player for the playlists you already have, in M3U or Xtream Codes. Live TV, movies and series, neatly organised on your TV, computer and phone. The app comes with no channels: you bring your own playlist.",
-  cta1:"See features",cta2:"How it works",
+  cta1:"Download free",cta2:"See features",
   hero_note:"Free forever. No account, no ads, no data collection.",
   how_h:"Three steps and you're watching.",
   how_p:"Juliet only plays what you add to it. Channels, movies and series come from the playlist your provider gave you.",
@@ -248,7 +283,7 @@ const en = {
   q2:"Will Juliet stay free?",a2:"Yes. Juliet is free forever and shows no ads. If you'd like to support the project, there is a donation tab inside the app.",
   
   q4:"Does Juliet keep my data?",a4:"No. Your playlists and passwords stay on your device. Nothing is sent to us.",
-  ft_priv:"Privacy policy",ft_sup:"Support the project"
+  nav_dl:"Download",dl_h:"Get Juliet.",dl_p:"Free on every platform. Pick your device.",dl_web:"Web version",dl_web_s:"Use it right in your browser, nothing to install.",dl_soon:"Coming soon",dl_btn:"Download",dl_and_s:"Phone, tablet, Android TV and TV boxes. APK file.",dl_mac_s:"Macs with an M1 chip or newer.",dl_maci_s:"Macs with an Intel processor.",dl_win_s:"Windows 10 and 11. Installer.",dl_lg_s:"IPK file for Developer Mode, until the LG store version is out.",dl_sam_s:"WGT file for Developer Mode, until the store version is out.",dl_note:"On a Mac, the first time, right-click the app and choose Open. On Windows, if a warning appears, click More info and then Run anyway.",ft_priv:"Privacy policy",ft_sup:"Support the project"
 };
 const els = [...document.querySelectorAll("[data-t]")];
 const pt = Object.fromEntries(els.map(e => [e.dataset.t, e.textContent]));
